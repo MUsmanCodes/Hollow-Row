@@ -28,7 +28,10 @@ Each chapter has its own missions, on Easy, Medium or Hard. Follow the gold mark
 ## Fighting
 
 - Ghosts and jinn lift their arms before they strike. Guard or roll, then hit back.
+- Three hits in a row end in a strong one. Keep the attack button down for a heavy blow that throws them back.
 - Guard at the last moment and the blow is turned back. Your next hit counts double.
+- Roll through a blow and strike at once to catch them off guard.
+- A kick pushes them away and breaks the blow they were about to land.
 - Running takes your breath. When it is gone you have to stop and get it back.
 - Hand weapons (poker, axe, spade), a revolver, a shotgun and fire bottles.
 - If your health runs out you lose a candle and get up again right where you fell. The game saves by itself in your browser.
@@ -40,6 +43,8 @@ Each chapter has its own missions, on Easy, Medium or Hard. Follow the gold mark
 | Move, look | W A S D and the mouse |
 | Run / crouch | Shift / C |
 | Attack | Left click or R |
+| Heavy blow | Keep attack held |
+| Kick | X or the middle button |
 | Guard | Right click or Q, hold |
 | Escape roll | Space |
 | Hand weapon, revolver, shotgun, fire | 1, 2, 3, 4 or the wheel |
@@ -56,12 +61,13 @@ It also works on phones, with buttons on the screen.
 
 Plain JavaScript, HTML, CSS and GLSL shaders with [Three.js](https://threejs.org). There is nothing to build: open `index.html` from any web server.
 
-Pictures and light: photographed surfaces with slopes and roughness (PBR), fog with real depth, planar mirror images in water and on wet or polished floors, glowing lamps (bloom), colour grading and rain. Settings has a smooth mode for slower computers.
+Pictures and light: photographed surfaces with slopes and roughness (PBR), fog with real depth, planar mirror images in water and on wet or polished floors, contact shadows, glowing lamps (bloom), colour grading and rain. Settings has the time of day (night, sunrise or day) and a smooth mode for slower computers.
 
 | File | What it does |
 |---|---|
 | `game.js` | The player, the fights, the missions, the story and the menus |
-| `people.js`, `moves.js` | Real human bodies, clothes and hair, and recorded human movement |
+| `real.js`, `cast/` | The people: photographed faces, skin, eyes, hair and clothes |
+| `moves.js` | Recorded human movement |
 | `body.js` | The cast: hero, Witch, weeping woman, painted guest, Warden, ghosts, jinn |
 | `world.js`, `map.js`, `hall.js` | The house, street, graveyard, river and ballroom |
 | `nature.js` | Water, mirrors, rain, puddles, grass |
@@ -73,7 +79,7 @@ Pictures and light: photographed surfaces with slopes and roughness (PBR), fog w
 ## Credits
 
 - Three.js: MIT licence.
-- Bodies, faces, hair and clothes: MakeHuman, CC0, through the `ara3d-data` package.
+- Bodies, faces, hair and clothes: [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) avatars, MIT licence, Copyright (c) Microsoft Corporation. The licence text is in `cast/LICENSE.md`.
 - Walking and running: CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
 - Wood, plaster, brick, stone, cloth and metal surfaces: Poly Haven, CC0, through the `fitout-assets` package.
 - Grass: ambientCG, CC0, from the Terrain3D demo. Cobbles and bark: Babylon.js Assets, CC BY 4.0.

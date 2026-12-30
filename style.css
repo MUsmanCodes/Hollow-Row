@@ -36,3 +36,5 @@ button, input, select { font: inherit; color: inherit; } button { cursor: pointe
 @media (prefers-reduced-motion: reduce) { #grain { animation: none; } }
 
 #ctext em { font-style: normal; color: #ffd35a; } #setup { max-height: 94vh; overflow: auto; justify-content: flex-start; } @media (max-width: 620px), (max-height: 520px) { #arms span { width: 50px; height: 50px; } #arms { gap: .35rem; } #ghosttalk { font-size: 1.5rem; } #title { padding-bottom: 4vh; } }
+@media (max-width: 1180px) { :not(.touch) > #sub { bottom: 27%; } }
+#touch .t11 { right: 100px; bottom: 170px; width: 62px; height: 62px; }
