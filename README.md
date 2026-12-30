@@ -2,40 +2,47 @@
 
 ![HOLLOW ROW poster](poster.webp)
 
-A first person horror escape game that runs in the browser. Play it here: https://musmancodes.github.io/Hollow-Row/
+A third person horror game that runs in the browser. Play it here: https://musmancodes.github.io/Hollow-Row/
 
-You are on Hollow Row, a dead street of twelve empty houses, with a graveyard at one end and a black river behind it. Your brother Eli is on the radio. Find a way out before the last candle goes out.
+Your brother Eli went to Hollow Row, a dead street of twelve empty houses, and stopped writing. You went to look for him. Now his voice is on the radio, the street is awake, and Agnes Hollow will not let anybody leave.
 
-## Levels
+## Chapters
 
-Start wherever you like. Every level has Easy, Medium and Hard.
+Each chapter has its own missions, on Easy, Medium or Hard. Follow the gold mark on the map.
 
-1. **The House**: you are locked in number seven. Get out of the front door.
-2. **The Graveyard**: find the river key and open the gate.
-3. **The River**: find the missing parts of the boat and row away.
-4. **The Whole Row**: everything together, with three ways out.
+1. **The House**: you are locked in number seven with jinn and ghosts.
+2. **The Graveyard**: open the crypt, take the river key, and keep away from the Witch.
+3. **The River**: mend the boat at the jetty.
+4. **The Ballroom**: light the four fires and put an end to Agnes Hollow.
 
-If you are caught you lose a candle and get up again right where you fell. The game saves by itself in your browser, so Carry on takes you back to the same place.
+**The Whole Row** is free play: everything together, with three ways out.
 
-- **The Warden** wears a cracked iron bell. He is blind, and he hears every step.
-- **The churail** climbs out of the graveyard and can come from any side, indoors or out, and up out of the river. Fire sends her home.
-- Five floors, sixteen kinds of room, a tunnel, a crypt, a street, a graveyard, and a river with a boathouse, a net shed and a ferryman's hut.
-- Keys and tools that move every time you play.
-- An axe, a revolver and fire bottles, limited or unlimited.
-- Works with keyboard and mouse, and on phones.
+## Fighting
+
+- Ghosts and jinn lift their arms before they strike. Guard or roll, then hit back.
+- Guard at the last moment and the blow is turned back. Your next hit counts double.
+- Running takes your breath. When it is gone you have to stop and get it back.
+- The Warden wears a cracked iron bell. He is blind, and he hears every step.
+- If your health runs out you lose a candle and get up again right where you fell. The game saves by itself in your browser.
 
 ## Controls
 
 | Action | Key |
 |---|---|
 | Move, look | W A S D and the mouse |
+| Run / crouch | Shift / C |
+| Attack | Left click or R |
+| Guard | Right click or Q, hold |
+| Escape roll | Space |
+| Weapons | 1, 2, 3 or the wheel |
+| Drink a tonic | 4 |
 | Use, take, hide | E |
-| Crouch / run | C / Shift |
-| Attack | Left click or Space |
-| Axe, revolver, fire bottle | 1, 2, 3 |
+| Full map | M |
 | Ask Eli where things are | H |
-| Torch | F |
-| Pause and to-do list | P or Esc |
+| Torch / change view | F / V |
+| Pause and missions | P or Esc |
+
+It also works on phones, with buttons on the screen.
 
 ## How it is made
 

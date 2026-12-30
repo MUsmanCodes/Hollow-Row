@@ -8,7 +8,7 @@ const plans = [
   ['OOOOOOHCCCCCCC', 'OOOOOOHCCCCCCC', 'OOOOOOHCCCCCCC', 'OOOOOOHCCCCCCC', 'HHHHHHHHHHHHHH', 'HHHvvvHHHHsssH', 'EEEEEEHHHHHHHH', 'EEEEEEHHHQQQQQ', 'EEEEEEHHHQQQQQ', 'EEEEEEHHHQQQQQ'],
   ['AAAAAAAYYYYYYY', 'AAAAAAAYYYYYYY', 'AAAAAAAYYYYYYY', 'AAAAAAAYYYYYYY', 'AAAAAAAAAAAAAA', 'AAAAAAAAAAvvvA', 'AAAAAAAAAAAAAA', 'XXXXXAAAAAAAAA', 'XXXXXAAAAAAAAA', 'XXXXXAAAAAAAAA'],
 ];
-export const ROOM = { '0H': 'the cellar', '0G': 'the generator room', '0F': 'the furnace room', '0J': 'the cells', '0W': 'the workshop', '0U': 'the tunnel', '1K': 'the kitchen', '1P': 'the pantry', '1H': 'the hall', '1D': 'the dining room', '1L': 'the living room', '1W': 'the sewing room', '1Z': 'the crypt', '1B': 'the boathouse', '1T': 'the net shed', '1F': 'the ferryman\u2019s hut', '2B': 'the guest bedroom', '2T': 'the bathroom', '2N': 'the nursery', '2H': 'the first floor landing', '2R': 'the study', '2M': 'the master bedroom', '3O': 'the sick room', '3H': 'the second floor landing', '3C': 'the gallery', '3E': 'the trophy room', '3Q': 'the maid\u2019s room', '4A': 'the attic', '4Y': 'the clock room', '4X': 'the attic store' };
+export const ROOM = { '0H': 'the cellar', '0G': 'the generator room', '0F': 'the furnace room', '0J': 'the cells', '0W': 'the workshop', '0U': 'the tunnel', '1K': 'the kitchen', '1P': 'the pantry', '1H': 'the hall', '1D': 'the dining room', '1L': 'the living room', '1W': 'the sewing room', '1Z': 'the crypt', '1Q': 'the ballroom', '1B': 'the boathouse', '1T': 'the net shed', '1F': 'the ferryman\u2019s hut', '2B': 'the guest bedroom', '2T': 'the bathroom', '2N': 'the nursery', '2H': 'the first floor landing', '2R': 'the study', '2M': 'the master bedroom', '3O': 'the sick room', '3H': 'the second floor landing', '3C': 'the gallery', '3E': 'the trophy room', '3Q': 'the maid\u2019s room', '4A': 'the attic', '4Y': 'the clock room', '4X': 'the attic store' };
 export const FLOOR = ['in the cellar', 'on the ground floor', 'on the first floor', 'on the second floor', 'in the attic'];
 export const OUT = 'grybjw';
 export const grid = plans.map(() => Array.from({ length: GD }, () => Array(GW).fill('#')));
@@ -23,6 +23,8 @@ for (let x = 35; x <= 55; x++) grid[0][10][x] = 'U'; for (let x = 56; x < 59; x+
 export const shore = (x) => 44 + Math.round(1.3 * Math.sin(x * .35) + .9 * Math.sin(x * .83 + 1)), BANK = [24, 61], HUTS = [['B', 26, 36, 6, 4], ['T', 44, 35, 4, 3], ['F', 56, 36, 5, 4]], JETTY = [38, 39, 48];
 grid[1][33][54] = 'b'; for (let x = BANK[0]; x <= BANK[1]; x++) for (let z = 34; z < GD - 1; z++) grid[1][z][x] = z < shore(x) ? 'b' : 'w';
 for (const [c, x, z, w, d] of HUTS) for (let i = 0; i < w; i++) for (let j = 0; j < d; j++) grid[1][z + j][x + i] = c; for (let x = JETTY[0]; x <= JETTY[1]; x++) for (let z = shore(x) - 1; z <= JETTY[2]; z++) grid[1][z][x] = 'j';
+// The ballroom of Hollow House
+export const HALL = [2, 35, 18, 20]; for (let x = 0; x < HALL[2]; x++) for (let z = 0; z < HALL[3]; z++) grid[1][z + HALL[1]][x + HALL[0]] = 'Q';
 // Stairs: lower level, first cell, direction going up. Each one is three cells long.
 const h = (l, x, z, dx, dz) => ({ lv: l, x: x + HX, z: z + HZ, dx, dz });
 export const STAIRS = [h(0, 13, 2, 0, 1), h(1, 9, 5, 1, 0), h(2, 5, 5, -1, 0), h(3, 10, 5, 1, 0), { lv: 0, x: 56, z: 10, dx: 1, dz: 0 }];
