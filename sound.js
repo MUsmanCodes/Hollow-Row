@@ -1,9 +1,10 @@
 // Every sound is made live by the browser. There are no recordings.
-let C, out, sfx, amb, nb, windG, windF, droneG, chaseG, chaseT = 0, beat = 0; export const vol = { sfx: .9, amb: .7, voice: 1 };
+let C, out, sfx, amb, nb, riverG, windG, windF, droneG, chaseG, chaseT = 0, beat = 0; export const vol = { sfx: .9, amb: .7, voice: 1 };
 export function unlock() {
   if (C) { C.resume(); return; } const A = window.AudioContext || window.webkitAudioContext; if (!A) return; C = new A(); out = C.createDynamicsCompressor(); out.connect(C.destination); sfx = C.createGain(); amb = C.createGain(); sfx.connect(out); amb.connect(out); setVol();
   nb = C.createBuffer(1, C.sampleRate * 2, C.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   const w = C.createBufferSource(); w.buffer = nb; w.loop = true; windF = C.createBiquadFilter(); windF.type = 'bandpass'; windF.frequency.value = 300; windF.Q.value = 2.5; windG = C.createGain(); windG.gain.value = .12; w.connect(windF); windF.connect(windG); windG.connect(amb); w.start();
+  { const r = C.createBufferSource(), f = C.createBiquadFilter(), l = C.createOscillator(), lg = C.createGain(); r.buffer = nb; r.loop = true; r.playbackRate.value = .7; f.type = 'lowpass'; f.frequency.value = 620; f.Q.value = .8; l.frequency.value = .23; lg.gain.value = 190; l.connect(lg); lg.connect(f.frequency); l.start(); riverG = C.createGain(); riverG.gain.value = 0; r.connect(f); f.connect(riverG); riverG.connect(amb); r.start(); }
   droneG = C.createGain(); droneG.gain.value = .13; droneG.connect(amb); const lp = C.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 210; lp.connect(droneG); [41.2, 43.6, 61.9, 82.9].forEach((f, i) => { const o = C.createOscillator(), l = C.createOscillator(), g = C.createGain(); o.type = i % 2 ? 'sawtooth' : 'triangle'; o.frequency.value = f; l.frequency.value = .05 + i * .031; g.gain.value = f * .012; l.connect(g); g.connect(o.frequency); o.connect(lp); o.start(); l.start(); });
   chaseG = C.createGain(); chaseG.gain.value = 0; chaseG.connect(amb);
 }
@@ -44,11 +45,12 @@ export function play(n, p, k = 1) {
   else if (n === 'chain') for (let i = 0; i < 12; i++) noise(t + i * .16, .05, 1700 + R() * 1500, 6, .5, o);
   else if (n === 'engine') { const s = tone(t, 38, 68, 3, .7, o, 'sawtooth', .3); s.frequency.setValueAtTime(24, t); noise(t, 3, 180, .6, .7, o, 'lowpass', 0, .4); }
   else if (n === 'dig') { for (let i = 0; i < 4; i++) noise(t + i * .2, .16, 500, .7, .6, o, 'lowpass'); }
+  else if (n === 'splash') { noise(t, .5, 900, .6, .9, o, 'bandpass', 300, .02); noise(t + .15, .9, 1800, .7, .35, o, 'bandpass', 600, .1); for (let i = 0; i < 7; i++) tone(t + .2 + R() * .9, 500 + R() * 700, 260, .06, .1, o); }
   else if (n === 'hide') { noise(t, .12, 700, .8, .35, o); play('creak', p, 1.6); }
 }
 // Wind outside, drone inside, and a pulse that rises when something is chasing you
-export function mood(outside, danger, dt) {
-  if (!C || C.state !== 'running') return; const t = C.currentTime; windG.gain.setTargetAtTime(outside ? .3 : .09, t, .8); windF.frequency.setTargetAtTime(300 + Math.sin(t * .37) * 130 + Math.sin(t * 1.1) * 60, t, .4); droneG.gain.setTargetAtTime(.13 + danger * .13, t, .7); chaseG.gain.setTargetAtTime(danger > .6 ? .5 : 0, t, danger > .6 ? .2 : 1.2); chaseT -= dt;
+export function mood(outside, danger, dt, river = 0) {
+  if (!C || C.state !== 'running') return; const t = C.currentTime; windG.gain.setTargetAtTime(outside ? .3 : .09, t, .8); riverG.gain.setTargetAtTime(river * (outside ? .34 : .14), t, .6); windF.frequency.setTargetAtTime(300 + Math.sin(t * .37) * 130 + Math.sin(t * 1.1) * 60, t, .4); droneG.gain.setTargetAtTime(.13 + danger * .13, t, .7); chaseG.gain.setTargetAtTime(danger > .6 ? .5 : 0, t, danger > .6 ? .2 : 1.2); chaseT -= dt;
   if (danger > .6 && chaseT <= 0) { chaseT = .23; const b = beat++ % 8; tone(t, b % 4 === 0 ? 55 : 41, 30, .16, .9, chaseG, 'triangle'); if (b % 2) noise(t, .05, 3400, 2, .22, chaseG); if (b === 0 || b === 3) [233, 247].forEach((f) => tone(t, f, 0, .3, .1, chaseG, 'sawtooth')); }
 }
 // The brother on the walkie-talkie
