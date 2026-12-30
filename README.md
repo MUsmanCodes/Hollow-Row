@@ -4,7 +4,7 @@
 
 A third person horror game that runs in the browser. Play it here: https://musmancodes.github.io/Hollow-Row/
 
-Your brother Eli went to Hollow Row, a dead street of twelve empty houses, and stopped writing. You went to look for him. Now his voice is on the radio, the street is awake, and Agnes Hollow will not let anybody leave.
+Four dead guests sit at a table, and one chair is empty. Your brother Eli went to Hollow Row, a dead street of twelve empty houses, and stopped writing. You went to look for him. Now his voice is on the radio, the street is awake, and Agnes Hollow will not let anybody leave.
 
 ## Chapters
 
@@ -12,17 +12,25 @@ Each chapter has its own missions, on Easy, Medium or Hard. Follow the gold mark
 
 1. **The House**: you are locked in number seven with jinn and ghosts.
 2. **The Graveyard**: open the crypt, take the river key, and keep away from the Witch.
-3. **The River**: mend the boat at the jetty.
+3. **The River**: mend the boat at the jetty, in the rain.
 4. **The Ballroom**: light the four fires and put an end to Agnes Hollow.
 
 **The Whole Row** is free play: everything together, with three ways out.
+
+## Who you will meet
+
+- **Ghosts and jinn**: small ones first. Several good hits each.
+- **The weeping woman**: leave her alone. Go near her, or keep your light on her, and she gets up and runs at you.
+- **The painted guest**: he jumps out and says trick or treat. Give him something, or fight him.
+- **The Warden**: an iron bell for a head. Blind, and he hears every step. Rain covers your sound.
+- **Agnes Hollow**: the Witch. She does not go down easily.
 
 ## Fighting
 
 - Ghosts and jinn lift their arms before they strike. Guard or roll, then hit back.
 - Guard at the last moment and the blow is turned back. Your next hit counts double.
 - Running takes your breath. When it is gone you have to stop and get it back.
-- The Warden wears a cracked iron bell. He is blind, and he hears every step.
+- Hand weapons (poker, axe, spade), a revolver, a shotgun and fire bottles.
 - If your health runs out you lose a candle and get up again right where you fell. The game saves by itself in your browser.
 
 ## Controls
@@ -34,8 +42,8 @@ Each chapter has its own missions, on Easy, Medium or Hard. Follow the gold mark
 | Attack | Left click or R |
 | Guard | Right click or Q, hold |
 | Escape roll | Space |
-| Weapons | 1, 2, 3 or the wheel |
-| Drink a tonic | 4 |
+| Hand weapon, revolver, shotgun, fire | 1, 2, 3, 4 or the wheel |
+| Drink a tonic | 5 |
 | Use, take, hide | E |
 | Full map | M |
 | Ask Eli where things are | H |
@@ -46,4 +54,28 @@ It also works on phones, with buttons on the screen.
 
 ## How it is made
 
-Plain JavaScript and [Three.js](https://threejs.org) (MIT licence), loaded from a CDN. There is nothing to build: open `index.html` from any web server. All models, textures and sounds are made by the code. The story, characters and artwork are original to this game.
+Plain JavaScript, HTML, CSS and GLSL shaders with [Three.js](https://threejs.org). There is nothing to build: open `index.html` from any web server.
+
+Pictures and light: photographed surfaces with slopes and roughness (PBR), fog with real depth, planar mirror images in water and on wet or polished floors, glowing lamps (bloom), colour grading and rain. Settings has a smooth mode for slower computers.
+
+| File | What it does |
+|---|---|
+| `game.js` | The player, the fights, the missions, the story and the menus |
+| `people.js`, `moves.js` | Real human bodies, clothes and hair, and recorded human movement |
+| `body.js` | The cast: hero, Witch, weeping woman, painted guest, Warden, ghosts, jinn |
+| `world.js`, `map.js`, `hall.js` | The house, street, graveyard, river and ballroom |
+| `nature.js` | Water, mirrors, rain, puddles, grass |
+| `post.js` | Fog, glow and colours |
+| `title.js` | The living front page |
+| `sound.js` | Every sound, made live by the browser |
+| `hud.js` | The maps |
+
+## Credits
+
+- Three.js: MIT licence.
+- Bodies, faces, hair and clothes: MakeHuman, CC0, through the `ara3d-data` package.
+- Walking and running: CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+- Wood, plaster, brick, stone, cloth and metal surfaces: Poly Haven, CC0, through the `fitout-assets` package.
+- Grass: ambientCG, CC0, from the Terrain3D demo. Cobbles and bark: Babylon.js Assets, CC BY 4.0.
+- The front page picture was supplied by the owner of this game.
+- Story, characters, level design and code are original to this game.

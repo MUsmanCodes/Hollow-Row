@@ -1,7 +1,7 @@
 // The maps: a round one in the corner that turns with you, and a full one for each floor.
 import { ROOM, GD, GW, cell, doors, edgeAt, isOut, stripAt } from './map.js';
 const Z = 12, COL = { b: '#4b4a39', j: '#6f5b41', y: '#33463c', r: '#4a5053', g: '#2f3d35', w: '#12323f' }, plans = {};
-export const ICON = { key: '#f0c560', gear: '#e08a3c', arm: '#e6dcc6', shot: '#c9b27a', fire: '#ff8a3a', tonic: '#d8452f', page: '#bfb491' }, kind = (k) => ({ brass: 'key', crypt: 'key', store: 'key', hearse: 'key', river: 'key', chain: 'key', axe: 'arm', gun: 'arm', ammo: 'shot', bottle: 'fire', tonic: 'tonic', page: 'page' })[k] || 'gear';
+export const ICON = { key: '#f0c560', gear: '#e08a3c', arm: '#e6dcc6', shot: '#c9b27a', fire: '#ff8a3a', tonic: '#d8452f', page: '#bfb491' }, kind = (k) => ({ brass: 'key', crypt: 'key', store: 'key', hearse: 'key', river: 'key', chain: 'key', axe: 'arm', spade: 'arm', shotgun: 'arm', gun: 'arm', ammo: 'shot', shell: 'shot', bottle: 'fire', tonic: 'tonic', page: 'page' })[k] || 'gear';
 function plan(l) {
   if (plans[l]) return plans[l]; const c = document.createElement('canvas'); c.width = GW * Z; c.height = GD * Z; const g = c.getContext('2d');
   for (let z = 0; z < GD; z++) for (let x = 0; x < GW; x++) { const k = cell(l, x, z); if (k === '#') continue; g.fillStyle = COL[k] || (stripAt(l, x, z) ? '#7b7466' : '#5a656a'); g.fillRect(x * Z, z * Z, Z + .5, Z + .5); if (stripAt(l, x, z)) { g.strokeStyle = '#2a2f31'; g.lineWidth = 1.5; const s = stripAt(l, x, z); for (let i = 1; i < 4; i++) { g.beginPath(); if (s.dx) { g.moveTo((x + i / 4) * Z, z * Z + 1); g.lineTo((x + i / 4) * Z, (z + 1) * Z - 1); } else { g.moveTo(x * Z + 1, (z + i / 4) * Z); g.lineTo((x + 1) * Z - 1, (z + i / 4) * Z); } g.stroke(); } } }
