@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>HOLLOW ROW</title>
+<meta name="description" content="HOLLOW ROW is a free first person horror escape game for the browser. Twelve empty houses, one graveyard, and two things that hunt you. Find the keys and get out before the last candle goes out.">
+<meta property="og:title" content="HOLLOW ROW"><meta property="og:description" content="Twelve empty houses. Two things that hunt you. A free horror escape game for the browser."><meta property="og:image" content="https://musmancodes.github.io/Hollow-Row/poster.webp">
+<meta name="theme-color" content="#0a0f18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0f18'/%3E%3Cpath d='M16 3c5 0 7 4 7 11 0 5 1 8 4 11H5c3-3 4-6 4-11 0-7 2-11 7-11z' fill='%23b98a4a'/%3E%3Cpath d='M17 9l-3 6 4 3-3 7' stroke='%230a0f18' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+</head>
+<body data-m="load">
+<canvas id="view"></canvas><div id="fear"></div><div id="grain"></div>
+<div id="hud"><div id="lives" aria-label="Candles left"></div><p id="goal"></p><p id="bag"></p><div id="room"></div><i id="dot"></i><div id="prompt" hidden></div><div id="arms"></div><div id="bars"><span id="ear">Noise<b><i></i></b></span><span id="stam">Breath<b><i></i></b></span></div></div>
+<div id="sub" aria-live="polite"></div>
+<div id="touch"><div id="nub"><i></i></div><button data-a="menu" class="t1">Menu</button><button data-a="hint" class="t2">Where?</button><button data-a="light" class="t3">Light</button><button data-a="swap" class="t4">Swap</button><button data-a="use" class="t5">Use</button><button data-a="fire" class="t6">Attack</button><button data-a="crouch" class="t7">Crouch</button><button data-a="run" class="t8">Run</button></div>
+<section class="card" id="title"><h1>Hollow<br>Row</h1><p>Twelve houses. Your brother went into one of them.</p><div class="btns"><button id="go" class="main">Go in</button><button id="how">How to play</button><button id="set">Settings</button></div><small>Best with headphones. Contains sudden scares.</small></section>
+<section class="card box" id="help"><h2>How to play</h2><p>You are locked in number seven. Find a way out of the house, then off the street. Eli is on the radio and will warn you, but he can only tell you what he hears.</p><p><b>The Warden</b> is blind and hears every step. Crouch, hide, or knock him down. <b>The churail</b> can come from any side, indoors or out. She sees you. Fire sends her away longest.</p>
+<table><tr><td>Move, look</td><td>W A S D and the mouse</td></tr><tr><td>Use, take, hide</td><td>E</td></tr><tr><td>Crouch / run</td><td>C / Shift</td></tr><tr><td>Attack</td><td>Left click or Space</td></tr><tr><td>Axe, revolver, fire bottle</td><td>1, 2, 3 or the wheel</td></tr><tr><td>Ask Eli where things are</td><td>H</td></tr><tr><td>Torch on and off</td><td>F</td></tr><tr><td>Pause and to-do list</td><td>P or Esc</td></tr></table><button class="home">Back</button></section>
+<section class="card box" id="setup"><h2>Settings</h2><label>Difficulty<select id="o-level"><option value="0">Easy, seven candles</option><option value="1">Normal, five candles</option><option value="2">Hard, three candles</option></select></label><label>Weapons<select id="o-ammo"><option value="0">Limited, find more as you go</option><option value="1">Unlimited once found</option></select></label><label>Look speed<input id="o-look" type="range" min=".3" max="2.5" step=".1"></label><label>Sounds<input id="o-sfx" type="range" min="0" max="1" step=".05"></label><label>Music and wind<input id="o-amb" type="range" min="0" max="1" step=".05"></label><label>Eli’s voice<input id="o-voice" type="range" min="0" max="1" step=".1"></label><button class="home">Back</button></section>
+<section class="card box paper" id="page"><small id="pnum"></small><p id="ptext"></p><button id="pclose">Put it away</button></section>
+<section class="card box" id="safe"><h2>The study safe</h2><div id="dial"></div><div id="keys"></div><button id="sclose">Leave it</button></section>
+<section class="card box wide" id="pause"><h2>Paused</h2><p>Two ways off the Row. Either one will do.</p><div id="todo"></div><div class="btns"><button id="resume" class="main">Keep going</button><button id="quit">Quit to title</button></div></section>
+<section class="card" id="end"><h2 id="endt"></h2><div id="endx"></div><div class="btns"><button id="again" class="main">Go in again</button><button id="home">Title</button></div></section>
+<div id="wait">Lighting the candles...</div>
+<script type="module" src="game.js"></script>
+<script>addEventListener('error', function () { if (document.body.dataset.m === 'load') document.getElementById('wait').textContent = 'The game could not start. It needs a browser with WebGL and an internet connection.'; }, true);</script>
+</body>
+</html>
