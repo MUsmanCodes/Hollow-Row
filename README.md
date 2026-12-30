@@ -15,11 +15,13 @@ Each chapter has its own missions, on Easy, Medium or Hard. Follow the gold mark
 3. **The River**: mend the boat at the jetty, in the rain.
 4. **The Ballroom**: light the four fires and put an end to Agnes Hollow.
 
-**The Whole Row** is free play: everything together, with three ways out.
+**The Whole Row** is free play: everything together, with three ways out. The hearse and the boat are real ones now: you drive or row yourself out.
+
+**The Lake Road** is free roam: drive the hearse round the lake, take the boat out, swim, or walk through the woods, at night, sunrise or in daylight. Somebody may be standing in the road.
 
 ## Who you will meet
 
-- **Ghosts and jinn**: small ones first. Several good hits each.
+- **Ghosts and jinn**: seven ghosts, each with its own voice and things to say, and three kinds of jinn. They can appear right in front of you. When you put them down they fall, lie there for a while, and are gone.
 - **The weeping woman**: leave her alone. Go near her, or keep your light on her, and she gets up and runs at you.
 - **The painted guest**: he jumps out and says trick or treat. Give him something, or fight him.
 - **The Warden**: an iron bell for a head. Blind, and he hears every step. Rain covers your sound.
@@ -49,7 +51,8 @@ Each chapter has its own missions, on Easy, Medium or Hard. Follow the gold mark
 | Escape roll | Space |
 | Hand weapon, revolver, shotgun, fire | 1, 2, 3, 4 or the wheel |
 | Drink a tonic | 5 |
-| Use, take, hide | E |
+| Use, take, hide, get in or out | E |
+| Drive or row | W A S D, Space for the hand brake, Shift to pull harder on the oars |
 | Full map | M |
 | Ask Eli where things are | H |
 | Torch / change view | F / V |
@@ -70,6 +73,7 @@ Pictures and light: photographed surfaces with slopes and roughness (PBR), fog w
 | `moves.js` | Recorded human movement |
 | `body.js` | The cast: hero, Witch, weeping woman, painted guest, Warden, ghosts, jinn |
 | `world.js`, `map.js`, `hall.js` | The house, street, graveyard, river and ballroom |
+| `land.js` | The lake, the ring road, hills and woods outside the walls |
 | `nature.js` | Water, mirrors, rain, puddles, grass |
 | `post.js` | Fog, glow and colours |
 | `title.js` | The living front page |
