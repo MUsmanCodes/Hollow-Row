@@ -1,6 +1,9 @@
 // Textures drawn by code, a box builder that joins thousands of shapes into a few meshes, and the two things that hunt you.
 import * as T from 'three';
-export const LOW = matchMedia('(pointer: coarse)').matches; let seed = 7; export const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; export const reseed = (n) => { seed = n; };
+export const LOW = matchMedia('(pointer: coarse)').matches;
+// Slow graphics cards get the lighter picture from the start. Others only if the game runs slowly.
+export const WEAK = LOW || (() => { try { const g = document.createElement('canvas').getContext('webgl2'), e = g.getExtension('WEBGL_debug_renderer_info'), n = e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; g.getExtension('WEBGL_lose_context')?.loseContext(); return /GeForce (GT |GTX? ?[2-6]\d\d\b|[2-9]\d\dM|MX\d|2\d0\b)|HD Graphics|UHD|Iris|Radeon(\(TM\))? (HD|R[2-7]|Graphics|Vega)|SwiftShader|llvmpipe|Basic Render/i.test(n); } catch { return false; } })();
+let seed = 7; export const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; export const reseed = (n) => { seed = n; };
 const cv = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); return c; };
 export const canvasTex = (w, h, f) => { const t = new T.CanvasTexture(cv(w, h, f)); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t; };
 const speck = (g, w, n, a, dark = 1) => { for (let i = 0; i < n; i++) { g.fillStyle = `rgba(${dark ? '0,0,0' : '255,255,255'},${rnd() * a})`; const s = 1 + rnd() * 3; g.fillRect(rnd() * w, rnd() * w, s, s); } };
